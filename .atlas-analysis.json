@@ -1,0 +1,64 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "add-mcp",
+  "projectDescription": "Add MCP servers to your favorite coding agents with a single command",
+  "theme": "aspen",
+  "primaryColor": "#3b82f6",
+  "lightColor": "#60a5fa",
+  "darkColor": "#1e40af",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Usage",
+        "pages": [
+          "usage/commands",
+          "usage/options",
+          "usage/examples"
+        ]
+      },
+      {
+        "group": "Configuration",
+        "pages": [
+          "configuration/agents",
+          "configuration/transports",
+          "configuration/scopes"
+        ]
+      },
+      {
+        "group": "Advanced",
+        "pages": [
+          "advanced/troubleshooting",
+          "advanced/faq"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Install MCP servers to multiple coding agents",
+    "Support for 10+ agents (Claude Code, Cursor, VSCode, OpenCode, Zed, etc.)",
+    "Remote (HTTP/SSE) and local (stdio) MCP servers",
+    "Smart agent detection",
+    "Project-level and global installation scopes",
+    "Custom HTTP headers for remote servers"
+  ],
+  "publicApiSurface": [
+    "npx add-mcp <target> - Install MCP server",
+    "npx add-mcp list-agents - List supported agents",
+    "--global (-g) - Install globally",
+    "--agent (-a) - Target specific agent",
+    "--name (-n) - Set server name",
+    "--transport (-t) - Set transport type",
+    "--header - Add HTTP header",
+    "--yes (-y) - Skip prompts",
+    "--all - Install to all agents",
+    "--gitignore - Add to .gitignore"
+  ]
+}
