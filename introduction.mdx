@@ -1,0 +1,104 @@
+---
+title: Introduction
+description: Add MCP servers to your favorite coding agents with a single command
+---
+
+# Introduction to add-mcp
+
+add-mcp is a CLI tool that makes it effortless to install Model Context Protocol (MCP) servers to your favorite coding agents. With a single command, you can extend your AI coding assistant with powerful integrations, databases, file systems, and specialized tools.
+
+## What is add-mcp?
+
+add-mcp simplifies the installation and configuration of MCP servers across multiple coding agents. Instead of manually editing configuration files for each agent, you can use one command to install servers to Claude Code, Cursor, VS Code, OpenCode, and more.
+
+```bash
+npx add-mcp https://mcp.context7.com/mcp
+```
+
+That's it! The CLI automatically detects your installed agents, configures the MCP server, and gets you up and running in seconds.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Universal compatibility" icon="circle-nodes">
+    Install to 10+ coding agents including Claude Code, Cursor, VS Code, OpenCode, Codex, and more
+  </Card>
+  
+  <Card title="Smart detection" icon="magnifying-glass">
+    Automatically detects agents in your project and globally installed agents
+  </Card>
+  
+  <Card title="Multiple server types" icon="server">
+    Supports remote servers (HTTP/SSE), npm packages, and custom commands
+  </Card>
+  
+  <Card title="Flexible installation" icon="sliders">
+    Install globally or per-project with automatic scope detection
+  </Card>
+  
+  <Card title="Zero installation" icon="bolt">
+    Run via npx - no need to install the CLI globally
+  </Card>
+  
+  <Card title="Custom headers" icon="key">
+    Pass authentication headers for protected remote servers
+  </Card>
+</CardGroup>
+
+## What are MCP servers?
+
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers extend your coding agent's capabilities by providing tools, resources, and context. MCP servers can:
+
+- Integrate with external services (Notion, Linear, GitHub, etc.)
+- Connect to databases (PostgreSQL, MySQL, etc.)
+- Provide file system access
+- Offer specialized tools for your workflow
+
+## Supported agents
+
+add-mcp works with all major AI coding assistants:
+
+| Agent | Project Support | Global Support |
+|-------|----------------|----------------|
+| Claude Code | ✓ | ✓ |
+| Claude Desktop | - | ✓ |
+| Codex | ✓ | ✓ |
+| Cursor | ✓ | ✓ |
+| Gemini CLI | ✓ | ✓ |
+| Goose | - | ✓ |
+| GitHub Copilot CLI | ✓ | ✓ |
+| OpenCode | ✓ | ✓ |
+| VS Code | ✓ | ✓ |
+| Zed | ✓ | ✓ |
+
+## Quick example
+
+Install a remote MCP server:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp
+```
+
+Install an npm package:
+
+```bash
+npx add-mcp @modelcontextprotocol/server-postgres
+```
+
+Install globally to specific agents:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp -g -a cursor -a claude-code
+```
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install your first MCP server in under a minute
+  </Card>
+  
+  <Card title="Installation" icon="download" href="/installation">
+    Learn about system requirements and setup
+  </Card>
+</CardGroup>

@@ -1,0 +1,140 @@
+---
+title: Options
+description: CLI flags and options available in add-mcp
+---
+
+## Global Options
+
+<ParamField path="-g, --global" type="boolean">
+  Install globally (user-level) instead of project-level.
+  
+  When this flag is set, the MCP server is installed to the user's home directory configuration rather than the current project directory.
+  
+  **Default:** `false` (project-level installation)
+  
+  **Example:**
+  ```bash
+  npx add-mcp https://mcp.example.com/mcp -g
+  ```
+</ParamField>
+
+<ParamField path="-a, --agent" type="string">
+  Specify agents to install to. This option can be repeated to target multiple agents.
+  
+  Valid agent values: `cursor`, `claude-code`, `vscode`, `opencode`, `codex`, `claude-desktop`, `gemini-cli`, `goose`, `github-copilot-cli`, `zed`
+  
+  **Example:**
+  ```bash
+  # Single agent
+  npx add-mcp https://mcp.example.com/mcp -a cursor
+  
+  # Multiple agents
+  npx add-mcp https://mcp.example.com/mcp -a cursor -a claude-code
+  ```
+</ParamField>
+
+<ParamField path="-n, --name" type="string">
+  Server name to use in the configuration.
+  
+  If not provided, the name is auto-inferred from the target (URL or package name).
+  
+  **Example:**
+  ```bash
+  npx add-mcp @modelcontextprotocol/server-postgres --name postgres
+  ```
+</ParamField>
+
+<ParamField path="-t, --transport" type="string">
+  Transport type for remote servers.
+  
+  Valid values: `http`, `sse`
+  
+  **Default:** `http` (for remote servers)
+  
+  **Note:** Local servers (npm packages, commands) always use `stdio` transport.
+  
+  **Example:**
+  ```bash
+  npx add-mcp https://mcp.example.com/sse --transport sse
+  ```
+</ParamField>
+
+<ParamField path="--type" type="string">
+  Alias for `--transport`.
+  
+  Valid values: `http`, `sse`
+  
+  **Example:**
+  ```bash
+  npx add-mcp https://mcp.example.com/mcp --type http
+  ```
+</ParamField>
+
+<ParamField path="--header" type="string">
+  HTTP header for remote servers. This option can be repeated for multiple headers.
+  
+  Format: `Key: Value`
+  
+  **Note:** Only applicable for remote server URLs.
+  
+  **Example:**
+  ```bash
+  # Single header
+  npx add-mcp https://mcp.example.com/mcp --header "Authorization: Bearer $TOKEN"
+  
+  # Multiple headers
+  npx add-mcp https://mcp.example.com/mcp \
+    --header "Authorization: Bearer $TOKEN" \
+    --header "X-Custom-Header: value"
+  ```
+</ParamField>
+
+<ParamField path="-y, --yes" type="boolean">
+  Skip confirmation prompts and proceed with installation automatically.
+  
+  **Default:** `false` (prompts for confirmation)
+  
+  **Example:**
+  ```bash
+  npx add-mcp https://mcp.example.com/mcp -y
+  ```
+</ParamField>
+
+<ParamField path="--all" type="boolean">
+  Install to all agents.
+  
+  When this flag is set, the MCP server is installed to all supported agents. The CLI will skip agents that don't support the required transport type with a warning.
+  
+  **Example:**
+  ```bash
+  # Install to all agents, globally, without prompts
+  npx add-mcp mcp-server-github --all -g -y
+  ```
+</ParamField>
+
+<ParamField path="--gitignore" type="boolean">
+  Add generated project config files to `.gitignore`.
+  
+  **Note:** Only supported for project-scoped installations (not with `-g`).
+  
+  **Example:**
+  ```bash
+  npx add-mcp https://mcp.example.com/mcp -a cursor -y --gitignore
+  ```
+</ParamField>
+
+## Installation Scope
+
+| Scope       | Flag      | Location                | Use Case                                      |
+| ----------- | --------- | ----------------------- | --------------------------------------------- |
+| **Project** | (default) | `.cursor/mcp.json` etc. | Committed with your project, shared with team |
+| **Global**  | `-g`      | `~/.cursor/mcp.json`    | Available across all projects                 |
+
+## Transport Types
+
+| Transport | Flag               | Description                                           |
+| --------- | ------------------ | ----------------------------------------------------- |
+| **HTTP**  | `--transport http` | Streamable HTTP (default)                             |
+| **SSE**   | `--transport sse`  | Server-Sent Events (deprecated by MCP but still used) |
+
+Local servers (npm packages, commands) always use **stdio** transport.

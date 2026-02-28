@@ -1,0 +1,63 @@
+---
+title: Commands
+description: CLI commands available in add-mcp
+---
+
+## Main Command
+
+<ParamField path="npx add-mcp <target>" type="string" required>
+  Install an MCP server to coding agents. The target can be a remote URL or a local package name.
+  
+  **Parameters:**
+  - `target` - MCP server URL (remote) or package name (local stdio)
+  
+  **Usage:**
+  ```bash
+  npx add-mcp <url | package>
+  ```
+</ParamField>
+
+### Examples
+
+<CodeGroup>
+```bash Remote Server
+npx add-mcp https://mcp.context7.com/mcp
+```
+
+```bash npm Package
+npx add-mcp @modelcontextprotocol/server-postgres
+```
+
+```bash Node.js Script
+npx add-mcp "node /path/to/server.js --port 3000"
+```
+</CodeGroup>
+
+## list-agents
+
+<ParamField path="npx add-mcp list-agents">
+  List all supported coding agents with their configuration scope (project/global).
+  
+  **Usage:**
+  ```bash
+  npx add-mcp list-agents
+  ```
+</ParamField>
+
+This command displays:
+- Agent argument names (e.g., `cursor`, `claude-code`)
+- MCP client display names
+- Available aliases
+- Whether the agent supports local (project) configuration
+- Whether the agent supports global configuration
+
+### Example Output
+
+```
+Argument       MCP Client           Aliases         Local  Global
+-----------    ------------------   -------------   -----  ------
+claude-code    Claude Code                          ✓      ✓
+cursor         Cursor                                ✓      ✓
+vscode         VS Code              github-copilot  ✓      ✓
+opencode       OpenCode                              ✓      ✓
+```

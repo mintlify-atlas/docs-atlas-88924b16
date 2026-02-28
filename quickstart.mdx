@@ -1,80 +1,215 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Install your first MCP server in under a minute
 ---
 
-## Get started in three steps
+# Quickstart
 
-Get your documentation site running locally and make your first customization.
+This guide will walk you through installing your first MCP server using add-mcp. You'll learn the basic workflow and see how easy it is to extend your coding agent's capabilities.
 
-### Step 1: Set up your local environment
+## Install a remote MCP server
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+Let's install the Context7 MCP server, which provides context and knowledge management capabilities.
+
+<Steps>
+  <Step title="Run the installation command">
+    Execute the following command in your terminal:
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    ```bash
+    npx add-mcp https://mcp.context7.com/mcp
+    ```
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    The CLI will:
+    - Parse the server URL
+    - Detect installed coding agents on your system
+    - Show you a summary of what will be installed
+  </Step>
+  
+  <Step title="Select target agents">
+    add-mcp will automatically detect your installed agents. You'll see a prompt like:
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```
+    ? Select agents to install to
+    ❯ ◉ Cursor (project)
+      ◉ Claude Code (project)
+      ◯ VS Code
+      ◯ OpenCode
+    ```
+    
+    Use arrow keys to navigate and space to select/deselect agents. Press Enter to continue.
+    
+    <Tip>
+      Detected agents (with "project" or "global" hints) are pre-selected by default. These have existing configuration in your current directory or home directory.
+    </Tip>
+  </Step>
+  
+  <Step title="Choose installation scope">
+    If you selected any project-capable agents, you'll be asked where to install:
+    
+    ```
+    ? Installation scope
+    ❯ Project (Install in current directory - committed with your project)
+      Global (Install in home directory - available across all projects)
+    ```
+    
+    - **Project**: Config files like `.cursor/mcp.json` are created in your current directory
+    - **Global**: Config files are created in your home directory (e.g., `~/.cursor/mcp.json`)
+    
+    <Note>
+      Project-level installation is recommended for team projects. Global installation is better for personal tools you want available everywhere.
+    </Note>
+  </Step>
+  
+  <Step title="Confirm installation">
+    Review the installation summary:
+    
+    ```
+    ┌ Installation Summary
+    │
+    │ Server: context7
+    │ Type: remote
+    │ Scope: Project
+    │ Agents: Cursor, Claude Code
+    │
+    └
+    
+    ? Proceed with installation? (Y/n)
+    ```
+    
+    Press Enter or type `y` to continue.
+  </Step>
+  
+  <Step title="Installation complete">
+    You'll see a success message showing where the server was installed:
+    
+    ```
+    ┌ Installed to 2 agents
+    │
+    │ ✓ Cursor: .cursor/mcp.json
+    │ ✓ Claude Code: .mcp.json
+    │
+    └
+    
+    ◆ Done!
+    ```
+    
+    The MCP server is now configured and ready to use!
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## Install an npm package
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+Many MCP servers are distributed as npm packages. Here's how to install one:
 
-### Step 3: Go live
+```bash
+npx add-mcp @modelcontextprotocol/server-postgres
+```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+This installs the PostgreSQL MCP server, which will be run via `npx` when your coding agent starts.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  npm package servers use the **stdio** transport and run as local processes, unlike remote servers which use HTTP or SSE.
 </Note>
+
+## Non-interactive installation
+
+For automation or CI/CD pipelines, you can skip all prompts:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp -y
+```
+
+The `-y` flag will:
+- Auto-select all detected agents
+- Use default installation scope (project)
+- Skip confirmation prompts
+
+## Install to specific agents
+
+You can target specific agents without interactive selection:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp -a cursor -a claude-code
+```
+
+Install globally to specific agents:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp -g -a cursor -a claude-code -y
+```
+
+## Advanced examples
+
+### Remote server with authentication
+
+Pass custom headers for authenticated servers:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp --header "Authorization: Bearer $TOKEN"
+```
+
+### Remote server with SSE transport
+
+Some servers use Server-Sent Events instead of HTTP:
+
+```bash
+npx add-mcp https://mcp.example.com/sse --transport sse
+```
+
+### Custom server name
+
+Override the auto-inferred server name:
+
+```bash
+npx add-mcp @modelcontextprotocol/server-postgres --name postgres
+```
+
+### Full command with arguments
+
+Install a server that requires specific arguments:
+
+```bash
+npx add-mcp "npx -y @org/mcp-server --flag value"
+```
+
+### Node.js script
+
+Install a custom Node.js script as an MCP server:
+
+```bash
+npx add-mcp "node /path/to/server.js --port 3000"
+```
+
+### Add to .gitignore
+
+Automatically add generated config files to `.gitignore`:
+
+```bash
+npx add-mcp https://mcp.example.com/mcp -a cursor -y --gitignore
+```
+
+<Warning>
+  The `--gitignore` flag only works for project-scoped installations. It has no effect with the `-g` (global) flag.
+</Warning>
+
+## What's next?
+
+You've successfully installed your first MCP server! Here are some next steps:
+
+<CardGroup cols={2}>
+  <Card title="Command reference" icon="terminal" href="/usage/commands">
+    Explore all available commands and options
+  </Card>
+  
+  <Card title="Supported agents" icon="users" href="/configuration/agents">
+    Learn about configuration for each coding agent
+  </Card>
+  
+  <Card title="Transport types" icon="network-wired" href="/configuration/transports">
+    Understand HTTP, SSE, and stdio transports
+  </Card>
+  
+  <Card title="Troubleshooting" icon="wrench" href="/advanced/troubleshooting">
+    Solutions for common issues
+  </Card>
+</CardGroup>
